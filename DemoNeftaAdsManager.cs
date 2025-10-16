@@ -70,11 +70,29 @@ public class DemoAdsController : MonoBehaviour
 			_rewarded.Init();
 		};
 
-#region  Nefta
+
 		MaxSdk.SetVerboseLogging(true);
 		MaxSdk.SetExtraParameter("disable_b2b_ad_unit_ids", string.Join(",", _adUnits));
-#endregion
+
 		
 		MaxSdk.InitializeSdk();
 	}
+
+	public void ShowInter(Action actionDone)
+	{
+		if(_interstitial.IsInterstitialReady)
+			_interstitial.TryShowInterstitial(actionDone, position);
+		else
+			actionDone?.Invoke();
+    }
+
+	public void ShowReward(Action<bool> actionDone)
+	{
+        if (_rewarded.IsRewardedAdReady())
+        {
+            _rewarded.TryShowReward(actionDone);
+        }
+    }
+
+
 }
